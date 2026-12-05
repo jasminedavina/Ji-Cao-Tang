@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吉草堂青草舖 — 新竹長安街・百年青草老舖</title>
+  <meta name="description" content="吉草堂創立於 1931 年，座落新竹長安街，從傳統青草茶到日常草本選物，延續三代的草本智慧。" />
+
+  <!-- Open Graph / 社群分享預覽（LINE / FB）-->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="吉草堂青草舖 — 新竹長安街・百年青草老舖" />
+  <meta property="og:description" content="傳承草本智慧，細品養生時光。創立於 1931 年的新竹青草老舖。" />
+  <meta property="og:image" content="assets/img/quote-bg.webp" />
+  <meta name="theme-color" content="#34352f" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts: Noto Serif TC（標題）/ Noto Sans TC（內文）-->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- 先載入進店動畫的兩張大圖 -->
+  <link rel="preload" as="image" href="assets/img/interior.webp" />
+  <link rel="preload" as="image" href="assets/img/storefront-cutout.webp" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#about">跳到主要內容</a>
+
+  <!-- ======================= HEADER ======================= -->
+  <!-- 進店動畫結束前隱藏，動畫把它淡入（intro.js）。無 JS 時直接顯示。 -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="吉草堂 首頁">
+        <span class="brand__mark" aria-hidden="true">吉</span>
+        <span class="brand__name">吉草堂</span>
+      </a>
+
+      <nav class="nav" aria-label="主選單">
+        <button class="nav__toggle" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav__toggle-bar" aria-hidden="true"></span>
+          <span class="sr-only">開啟選單</span>
+        </button>
+        <ul class="nav__list" id="primary-nav" data-mount="nav"><!-- render.js --></ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================= 進店 HERO ======================= -->
+  <!-- 兩層疊圖：interior 在後、storefront-cutout（門洞透明）在前。
+       門中心用 CSS 變數 --door-x / --door-y 控制（見 components.css）。 -->
+  <section class="intro" id="top" data-intro>
+    <div class="intro__viewport">
+      <div class="intro__stage">
+        <img class="intro__layer intro__layer--interior" data-intro-interior
+             src="assets/img/interior.webp" alt="吉草堂店內" />
+        <img class="intro__layer intro__layer--storefront" data-intro-storefront
+             src="assets/img/storefront-cutout.webp" alt="吉草堂店面" />
+        <div class="intro__scrim" data-intro-scrim aria-hidden="true"></div>
+      </div>
+
+      <!-- 標語：靜態寫在這裡作為「無 JS」後備；render.js 會以 content.js 的資料覆寫。 -->
+      <div class="intro__tagline" data-mount="tagline">
+        <p>一味青草，藏著一座舊城印象。</p>
+        <p>坐落新竹長安街的吉草堂，從傳統青草茶到日常草本選物，將代代相傳的青草文化，揉合每一杯茶飲與生活日常。</p>
+        <p>願從未散的茶香中，尋回照顧自己的從容。</p>
+      </div>
+
+      <div class="intro__hint" data-intro-hint aria-hidden="true">
+        <span data-mount="scroll-hint">向下捲動入堂</span>
+        <span class="intro__hint-arrow"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= MAIN ======================= -->
+  <main id="main">
+
+    <!-- 關於吉草堂 -->
+    <section class="about section" id="about">
+      <div class="container about__inner">
+        <h2 class="about__heading" data-mount="about-heading"></h2>
+        <div class="about__body" data-mount="about-body"></div>
+      </div>
+    </section>
+
+    <!-- 吉草好物（輪播）-->
+    <section class="products section" id="products">
+      <div class="container">
+        <header class="products__head">
+          <h2 class="section-title section-title--on-dark" data-mount="products-title"></h2>
+          <div class="carousel__controls">
+            <button class="carousel__arrow" data-carousel-prev aria-label="上一個">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button class="carousel__arrow" data-carousel-next aria-label="下一個">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="carousel">
+          <ul class="carousel__track" data-mount="products" tabindex="0"
+              aria-label="吉草好物商品"><!-- render.js --></ul>
+        </div>
+
+        <div class="carousel__dots" data-mount="product-dots" role="tablist"
+             aria-label="商品分頁"><!-- render.js --></div>
+      </div>
+    </section>
+
+    <!-- 吉草速報 -->
+    <section class="news section" id="news">
+      <div class="container news__inner">
+        <header class="news__head">
+          <h2 class="section-title" data-mount="news-title"></h2>
+          <a class="btn btn--accent" data-mount="news-more">了解更多</a>
+        </header>
+        <ul class="news__list" data-mount="news"><!-- render.js --></ul>
+      </div>
+    </section>
+
+    <!-- 照片帶 -->
+    <section class="photostrip" aria-label="店內外照片">
+      <ul class="photostrip__row" data-mount="photostrip"><!-- render.js --></ul>
+    </section>
+
+    <!-- 引言 -->
+    <section class="quote" data-mount="quote"><!-- render.js --></section>
+
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer" data-mount="footer"><!-- render.js --></footer>
+
+  <!-- ===== Scripts ===== -->
+  <!-- 1) 資料（後台）  2) 渲染（前台）  3) 互動  4) 進店動畫 -->
+  <script src="data/content.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    defer></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+    defer></script>
+  <script src="js/intro.js" defer></script>
+</body>
+</html>
