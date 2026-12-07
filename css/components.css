@@ -455,7 +455,7 @@
 /* =========================================================================
  *  Photo strip
  * ====================================================================== */
-.photostrip { background: var(--color-cream); padding-block: var(--space-7); overflow: hidden; }
+.photostrip { background: var(--color-cream); padding-block: 260px; overflow: hidden; }
 .photostrip__row {
   display: flex;
   gap: var(--space-4);
