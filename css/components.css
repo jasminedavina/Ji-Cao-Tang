@@ -101,6 +101,7 @@
   width: auto;
   object-fit: contain;
 }
+.brand__logo--lg { height: 96px; border-radius: 10px; }
 .brand__name {
   font-family: var(--font-serif);
   font-weight: var(--fw-bold);

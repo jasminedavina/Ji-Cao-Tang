@@ -223,7 +223,7 @@
     fill(footer, [
       el("div", { class: "container site-footer__inner" }, [
         el("div", { class: "site-footer__brand" }, [
-          el("span", { class: "brand__mark brand__mark--lg", "aria-hidden": "true", text: "吉" }),
+          el("img", { class: "brand__logo brand__logo--lg", src: "assets/img/logo.jpg", alt: "", "aria-hidden": "true" }),
           el("div", { class: "site-footer__info" }, [
             el("p", { class: "site-footer__name", text: s.subtitle || s.name || "" }),
             s.address ? (s.mapHref
