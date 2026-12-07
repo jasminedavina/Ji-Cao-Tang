@@ -61,7 +61,11 @@
     var list = mount("nav");
     fill(list, (DATA.nav || []).map(function (item) {
       return el("li", { class: "nav__item" }, [
-        el("a", { class: "nav__link", href: item.href, text: item.label })
+        el("a", {
+          class: "nav__link", href: item.href, text: item.label,
+          target: item.external ? "_blank" : null,
+          rel: item.external ? "noopener" : null
+        })
       ]);
     }));
   }
@@ -178,7 +182,9 @@
     var paths = {
       facebook: "M14 9h2V6h-2c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14v-2c0-.3.2-.5.5-.5H14z",
       instagram: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.5-3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
-      line: "M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.9-3.5 8.1-6C21.4 14.5 22 12.8 22 11c0-4.4-4.5-8-10-8z"
+      line: "M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.9-3.5 8.1-6C21.4 14.5 22 12.8 22 11c0-4.4-4.5-8-10-8z",
+      shopee: "M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm0 10c-2.76 0-5-2.24-5-5h2a3 3 0 0 0 6 0h2c0 2.76-2.24 5-5 5z",
+      map: "M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"
     };
     var svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
@@ -195,7 +201,7 @@
     if (!footer) return;
 
     var socialLinks = [];
-    [["facebook", "Facebook"], ["instagram", "Instagram"], ["line", "LINE"]].forEach(function (pair) {
+    [["facebook", "Facebook"], ["instagram", "Instagram"], ["line", "LINE"], ["shopee", "蝦皮商城 Shopee"]].forEach(function (pair) {
       var href = soc[pair[0]];
       if (!href) return;
       socialLinks.push(el("a", {
@@ -206,7 +212,11 @@
 
     var navCol = el("nav", { class: "site-footer__nav", "aria-label": "頁尾選單" },
       (DATA.nav || []).map(function (item) {
-        return el("a", { class: "site-footer__link", href: item.href, text: item.label });
+        return el("a", {
+          class: "site-footer__link", href: item.href, text: item.label,
+          target: item.external ? "_blank" : null,
+          rel: item.external ? "noopener" : null
+        });
       })
     );
 
@@ -216,7 +226,13 @@
           el("span", { class: "brand__mark brand__mark--lg", "aria-hidden": "true", text: "吉" }),
           el("div", { class: "site-footer__info" }, [
             el("p", { class: "site-footer__name", text: s.subtitle || s.name || "" }),
-            s.address ? el("p", { class: "site-footer__meta", text: s.address }) : null,
+            s.address ? (s.mapHref
+              ? el("a", {
+                  class: "site-footer__meta site-footer__map",
+                  href: s.mapHref, target: "_blank", rel: "noopener",
+                  "aria-label": "在 Google 地圖開啟導航前往 " + s.address
+                }, [socialIcon("map"), s.address])
+              : el("p", { class: "site-footer__meta", text: s.address })) : null,
             s.phone ? el("a", { class: "site-footer__meta site-footer__phone",
               href: s.phoneHref || ("tel:" + s.phone), text: s.phone }) : null,
             socialLinks.length ? el("div", { class: "site-footer__socials" }, socialLinks) : null

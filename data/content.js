@@ -20,12 +20,15 @@ window.SITE_CONTENT = {
     subtitle: "吉草堂青草舖",
     established: 1931,
     address: "新竹市北區長安街 37 號",
+    // 點地址會開啟 Google 地圖導航（自動帶入目的地：吉草堂青草舖的精確座標）
+    mapHref: "https://www.google.com/maps/dir/?api=1&destination=24.8055103%2C120.9653927",
     phone: "03-522-4773",
     phoneHref: "tel:+88635224773",            // 手機點擊可直接撥號
     socials: {
-      facebook: "#",   // TODO: 換成真實 FB 連結
-      instagram: "#",  // TODO: 換成真實 IG 連結
-      line: "#"        // TODO: 換成真實 LINE 官方帳號連結
+      facebook: "https://www.facebook.com/profile.php?id=100090630586093",
+      instagram: "https://www.instagram.com/jct_1931/",
+      line: "https://line.me/R/ti/p/@237xwniy?oat_content=url&ts=04060035",
+      shopee: "https://tw.shp.ee/82UriqEF"
     }
   },
 
@@ -35,7 +38,7 @@ window.SITE_CONTENT = {
     { label: "關於吉草堂", href: "#about" },
     { label: "吉草好物",   href: "#products" },
     { label: "吉草手札",   href: "#" },        // TODO: 尚無對應區塊/頁面
-    { label: "入堂採買",   href: "#" },        // TODO: 連到 LINE / 蝦皮 / 表單
+    { label: "入堂採買",   href: "https://tw.shp.ee/82UriqEF", external: true },  // 蝦皮商城
     { label: "吉草速報",   href: "#news" }
   ],
 
@@ -77,7 +80,7 @@ window.SITE_CONTENT = {
       tag: "隨身好物",
       description: "一縷清香，隨身收藏，一縷清香，隨身收藏。",
       price: "NTD 100",
-      image: "assets/img/product-1.webp",
+      image: "assets/img/dried-roots-bowl.jpg",
       href: "#"
     },
     {
@@ -86,7 +89,7 @@ window.SITE_CONTENT = {
       tag: "隨身好物",
       description: "一縷清香，隨身收藏，一縷清香，隨身收藏。",
       price: "NTD 100",
-      image: "assets/img/product-2.webp",
+      image: "assets/img/herb-powder-bowl.jpg",
       href: "#"
     },
     {
@@ -95,7 +98,7 @@ window.SITE_CONTENT = {
       tag: "隨身好物",
       description: "一縷清香，隨身收藏，一縷清香，隨身收藏。",
       price: "NTD 100",
-      image: "assets/img/product-3.webp",
+      image: "assets/img/herbal-tea-blend.jpg",
       href: "#"
     }
   ],
@@ -112,7 +115,7 @@ window.SITE_CONTENT = {
       tag: "新品上架",
       title: "內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容",
       date: "2026-12-04",
-      image: "assets/img/news-1.webp",
+      image: "assets/img/herb-roots-closeup.jpg",
       href: "#"
     },
     {
@@ -120,7 +123,7 @@ window.SITE_CONTENT = {
       tag: "新品上架",
       title: "內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容",
       date: "2026-12-04",
-      image: "assets/img/news-2.webp",
+      image: "assets/img/chinese-herbs-chart.jpg",
       href: "#"
     },
     {
@@ -128,24 +131,24 @@ window.SITE_CONTENT = {
       tag: "新品上架",
       title: "內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容內容",
       date: "2026-12-04",
-      image: "assets/img/news-3.webp",
+      image: "assets/img/ginseng-bowl.jpg",
       href: "#"
     }
   ],
 
   /* --- 照片帶 Photo strip（Figma 五張交錯排列）-------------------------- */
   photoStrip: [
-    { image: "assets/img/strip-1.webp", alt: "吉草堂店內一隅" },
-    { image: "assets/img/strip-2.webp", alt: "師傅挑揀新鮮青草" },
-    { image: "assets/img/strip-3.webp", alt: "古法熬煮的青草茶" },
-    { image: "assets/img/strip-4.webp", alt: "長安街上的吉草堂店面" },
-    { image: "assets/img/strip-5.webp", alt: "日常草本選物" }
+    { image: "assets/img/chinese-herbs-chart.jpg", alt: "各式青草藥材一覽" },
+    { image: "assets/img/herb-roots-closeup.jpg",  alt: "新鮮採集的青草藥根" },
+    { image: "assets/img/dried-roots-bowl.jpg",    alt: "古法炮製的草本藥材" },
+    { image: "assets/img/herbal-tea-blend.jpg",    alt: "日常草本茶飲配方" },
+    { image: "assets/img/ginseng-bowl.jpg",        alt: "嚴選滋補草本選物" }
   ],
 
   /* --- 引言 Quote banner（Figma 98:861）-------------------------------- */
   quote: {
     text: "傳承草本智慧，細品養生時光。",   // render 會自動加上「」
-    image: "assets/img/quote-bg.webp"
+    image: "assets/img/reishi-goji.jpg"
   }
 
 };

@@ -95,6 +95,12 @@
 }
 
 .brand { display: inline-flex; align-items: center; gap: var(--space-3); }
+.brand__logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
 .brand__name {
   font-family: var(--font-serif);
   font-weight: var(--fw-bold);
@@ -510,6 +516,13 @@
 }
 .site-footer__meta { color: var(--color-on-dark-soft); font-size: var(--fs-body); }
 .site-footer__phone:hover { color: var(--color-accent); }
+.site-footer__map {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+.site-footer__map .social__icon { width: 16px; height: 16px; flex: none; }
+.site-footer__map:hover { color: var(--color-accent); }
 .site-footer__socials { display: flex; gap: var(--space-3); margin-top: var(--space-3); }
 .social {
   display: grid; place-items: center;
